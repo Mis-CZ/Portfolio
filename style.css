@@ -1,0 +1,329 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap');
+
+/* ================= RESET ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  text-decoration:none;
+  border:none;
+  outline:none;
+  font-family:'Poppins', sans-serif;
+}
+
+html{ font-size:62.5%; }
+
+body{
+  width:100%;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:#000;
+  color:#fff;
+}
+
+/* ================= HEADER ================= */
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:9999;
+
+  /* nechávám tvoje odsazení 20px */
+  margin-top:20px;
+  padding:1rem 9%;
+
+  background:#000;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* natáhne černý background NAD header (aby nebyla škvíra) */
+header::before{
+  content:"";
+  position:absolute;
+  top:-20px;
+  left:0;
+  width:100%;
+  height:20px;
+  background:#000;
+  z-index:-1;
+}
+
+.logo{
+  font-size:3rem;
+  color:#b74b4b;
+  font-weight:800;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.logo:hover{ transform:scale(1.1); }
+
+nav a{
+  font-size:1.8rem;
+  color:#fff;
+  margin-left:4rem;
+  font-weight:500;
+  transition:.3s;
+  border-bottom:3px solid transparent;
+  white-space:nowrap; /* aby se text nelámal */
+}
+
+nav a:hover,
+nav a.active{
+  color:#b74b4b;
+  border-bottom:3px solid #b74b4b;
+}
+
+/* ================= SECTIONS ================= */
+section{
+  min-height:100vh;
+  padding:12rem 9% 5rem;
+}
+
+span{ color:#b74b4b; }
+
+/* ================= HOME ================= */
+.home{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8rem;
+}
+
+.home .home-content h1{
+  font-size:6rem;
+  font-weight:700;
+  line-height:1.3;
+}
+
+.home-content h3{
+  font-size:4rem;
+  margin-bottom:1rem;
+}
+
+.home-content p{
+  font-size:1.6rem;
+}
+
+/* ================= IMAGE ================= */
+.home-img img{
+  width:500px;
+  border-radius:50%;
+  object-fit:cover;
+  transition:.35s;
+  box-shadow:
+    0 0 25px rgba(183,75,75,0.6),
+    0 0 60px rgba(183,75,75,0.25);
+}
+
+.home-img img:hover{
+  transform:scale(1.03);
+}
+
+/* ================= BUTTON ================= */
+.btn{
+  display:inline-block;
+  padding:1rem 2.8rem;
+  background:#000;
+  border-radius:4rem;
+  font-size:1.6rem;
+  color:#b74b4b;
+  letter-spacing:0.2rem;
+  font-weight:600;
+  border:2px solid #b74b4b;
+  transition:.3s;
+}
+
+.btn:hover{
+  background:#b74b4b;
+  color:#000;
+  box-shadow:0 0 25px #b74b4b;
+}
+
+/* ================= PAGE ================= */
+.page{
+  min-height:100vh;
+  padding:12rem 9% 5rem;
+}
+
+/* odsazení stránky aby nebyla pod menu (kvůli fixed headeru) */
+.page{
+  padding-top:120px;
+}
+
+.page h1{ font-size:5rem; }
+
+.page p{
+  font-size:1.8rem;
+  opacity:.85;
+  margin-top:1rem;
+}
+
+/* ================= TITLES ================= */
+.year-title{
+  font-size:3rem;
+  margin:4rem 0 2rem 0;
+  color:#b74b4b;
+}
+
+/* ================= CARDS GRID ================= */
+.cert-container{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:2rem;
+  margin-top:3rem;
+  margin-bottom:4rem;
+}
+
+/* ================= CARD ================= */
+.cert-card{
+  padding:3rem;
+  border-radius:2rem;
+  background:#111;
+  border:1px solid rgba(183,75,75,0.3);
+  box-shadow:0 0 25px rgba(183,75,75,0.15);
+  transition:.3s;
+}
+
+.cert-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 35px rgba(183,75,75,0.4);
+}
+
+.cert-card h3{
+  font-size:2.4rem;
+  margin-bottom:.6rem;
+}
+
+.cert-period{
+  font-size:1.2rem;
+  color:#888;
+  margin-bottom:2rem;
+}
+
+/* ==== CONTACT FIX ==== */
+.contact-wrapper{
+  display:flex;
+  gap:60px;
+  align-items:center;
+  margin-top:40px;
+  flex-wrap:wrap;
+}
+
+.contact-photo{
+  width:280px;
+  height:280px;
+  object-fit:cover;
+  border-radius:50%;
+}
+
+.contact-info{
+  font-size:18px;
+  max-width:700px;
+}
+
+.contact-info h2{
+  font-size:38px;
+  margin:0 0 12px 0;
+}
+
+.contact-role{
+  font-size:20px;
+  opacity:0.75;
+  margin-bottom:18px;
+}
+
+.contact-info p{
+  font-size:18px;
+  line-height:1.6;
+  margin:10px 0;
+}
+
+.contact-text{
+  margin-top:16px;
+  font-size:19px;
+  line-height:1.7;
+  opacity:0.9;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+
+  .home{
+    flex-direction:column;
+    gap:4rem;
+  }
+
+  .home-img img{
+    width:320px;
+    max-width:100%;
+  }
+
+  .home .home-content h1{
+    font-size:4.8rem;
+  }
+
+  .home-content h3{
+    font-size:3rem;
+  }
+
+  .cert-container{
+    grid-template-columns:1fr;
+  }
+
+  .contact-wrapper{
+    flex-direction:column;
+    text-align:center;
+  }
+}
+
+/* ================= MOBILE NAV: posuvná horní lišta ================= */
+/* funguje i když máš nav jen s <a>, i když máš nav ul */
+@media(max-width:995px){
+
+  /* varianta: nav obsahuje přímo <a> */
+  nav{
+    position:static;
+    display:flex;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    gap:12px;
+    width:100%;
+    background:transparent;
+    border:none;
+    padding:10px 0;
+    white-space:nowrap;
+  }
+
+  nav a{
+    display:inline-block;
+    font-size:1.6rem;
+    margin-left:0;
+    margin-right:0;
+    flex:0 0 auto;
+  }
+
+  nav::-webkit-scrollbar{ height:0; }
+
+  /* varianta: když máš nav ul li a */
+  nav ul{
+    display:flex;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    gap:12px;
+    padding:10px 0;
+    margin:0;
+    white-space:nowrap;
+    list-style:none;
+  }
+
+  nav ul li{ flex:0 0 auto; }
+
+  nav ul::-webkit-scrollbar{ height:0; }
+}
